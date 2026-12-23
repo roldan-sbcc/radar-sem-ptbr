@@ -35,7 +35,6 @@ jobs:
           FORCAR: ${{ inputs.coletar && '1' || '0' }}
         run: python coleta/atualizar.py
       - name: Consultar jogadores do Brasil
-        if: github.event_name != 'workflow_dispatch' || inputs.coletar
         continue-on-error: true
         timeout-minutes: 15
         run: python coleta/paises.py
