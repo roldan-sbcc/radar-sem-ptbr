@@ -35,7 +35,7 @@ def main():
         # Jogos vistos na primeira coleta são o ponto de partida e nunca aparecem como novos.
         novo_hist["base"] = hist.get("base") or hist.get("ultima") or novo_hist["ultima"]
         pacote = {"lancados": ler("lancados.json")["jogos"], "nao": ler("nao_lancados.json")["jogos"],
-                  "em": novo_hist["ultima"], "base": novo_hist["base"], "empresas": empresas}
+                  "em": novo_hist["ultima"], "descartados": ler("status.json")["descartados"], "base": novo_hist["base"], "empresas": empresas}
     gravar(DADOS, pacote)
     gravar(HIST, novo_hist)
 

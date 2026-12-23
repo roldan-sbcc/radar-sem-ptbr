@@ -11,11 +11,12 @@ import json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-ALVO = 150            # jogos com PT-BR e jogos sem PT-BR, em cada lista
-TETO_CANDIDATOS = 400 # máximo de candidatos de cada tipo, por lista
+ALVO = 250            # jogos com PT-BR e jogos sem PT-BR, em cada lista
+TETO_CANDIDATOS = 600 # máximo de candidatos de cada tipo, por lista
 ORCAMENTO = int(os.environ.get("ORCAMENTO", "540"))  # segundos por execução
 PAUSA = 1.55          # a Steam limita a cerca de 200 consultas a cada 5 minutos
 INICIO = time.time()
+DESCARTADOS = []       # ids que o Gamalytic lista, mas a Steam mostra que não cabem na lista
 
 
 def baixar(url, tentativas=4):
@@ -109,11 +110,13 @@ def conferir(lista, lancado, cache_dir, termos):
         s = steam(g["steamId"], cache_dir)
         if not s["ok"]:
             sem_resposta += 1
+            DESCARTADOS.append(g["steamId"])
             continue
         # A Steam manda: idioma, tipo e situação de lançamento vêm dela.
-        if s["tipo"] != "game" or not s["idiomas"]:
+        if s["tipo"] != "game" or not s["idiomas"] or bool(s["em_breve"]) == lancado:
+            DESCARTADOS.append(g["steamId"])
             continue
-        if bool(s["em_breve"]) == lancado or excluida(s["editora"] + s["dev"], termos):
+        if excluida(s["editora"] + s["dev"], termos):
             continue
         l = {"id": g["steamId"], "nome": s["nome"] or g["name"], "editora": s["editora"] or g.get("publishers") or [],
              "dev": s["dev"], "porte": g.get("publisherClass") or "", "generos": g.get("genres") or [],
@@ -163,7 +166,7 @@ def main():
     gravar("nao_lancados.json", {"jogos": nao, "em": iso})
     gravar("historico.json", {"vistos": vistos, "ultima": iso})
     gravar("status.json", {"estado": "ok", "em": iso, "anterior": hist.get("ultima") or "", "novos": novos,
-                           "lancados": len(lanc), "naoLancados": len(nao), "semResposta": f1 + f2})
+                           "lancados": len(lanc), "naoLancados": len(nao), "semResposta": f1 + f2, "descartados": DESCARTADOS})
     print(f"OK: {len(lanc)} lançados, {len(nao)} não lançados, {novos} novos, {f1 + f2} sem resposta da Steam.")
 
 

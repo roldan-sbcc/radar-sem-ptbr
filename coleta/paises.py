@@ -12,7 +12,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 ARQ = RAIZ / "site/paises.json"
 VALIDADE, PAUSA = 14, 2
-LIMITE = int(os.environ.get("LIMITE", "300"))
+LIMITE = int(os.environ.get("LIMITE", "320"))
 
 
 def main():
