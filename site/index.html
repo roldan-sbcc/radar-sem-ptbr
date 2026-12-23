@@ -68,8 +68,6 @@ footer{padding-block:24px 48px;color:var(--dim);font-size:14px}footer p{max-widt
 <main class="in" hidden>
  <div class="fil">
   <label>Buscar jogo ou empresa<input id="busca" type="search" autocomplete="off"></label>
-  <label>Gênero<select id="genero"><option value="">Todos</option></select></label>
-  <label id="lbr">Público brasileiro<select id="br"><option value="">Todos</option><option value="top">Brasil no top 3</option><option value="fora">Brasil fora do top 3</option></select></label>
   <label>Entrou na lista<select id="novos"><option value="">Qualquer data</option><option value="0">Na última atualização</option><option value="7">Nos últimos 7 dias</option><option value="30">Nos últimos 30 dias</option></select></label>
   <label>Ordenar por<select id="ordem"><option value="num">Maior potencial</option><option value="br">Maior % de brasileiros</option><option value="desde">Entrou na lista há menos tempo</option><option value="nid">Mais idiomas</option><option value="nome">Nome</option></select></label>
  </div>
@@ -103,19 +101,17 @@ function dataBR(s){let m;
 const hora=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})};
 const dia=iso=>hora(iso).slice(0,10);
 const D={lancados:[],nao:[]};let aba='lancados',excl=[],fixas=[],em='',carregou=false;
-const CAMPOS=['busca','genero','br','ordem','novos'],CHK=['ssem'];
+const CAMPOS=['busca','ordem','novos'],CHK=['ssem'];
 
-function generos(){const v=$('genero').value||$('genero').dataset.q||'',s=new Set;[...D.lancados,...D.nao].forEach(j=>j.generos.forEach(g=>s.add(g)));
- const o=[...s].sort((a,b)=>(GEN[a]??a).localeCompare(GEN[b]??b));$('genero').innerHTML='<option value="">Todos</option>'+o.map(g=>`<option value="${esc(g)}">${esc(GEN[g]??g)}</option>`).join('');$('genero').value=o.includes(v)?v:''}
 const permitido=j=>{const n=[...j.editora,...j.dev].map(norm);return![...excl,...fixas].some(e=>{const t=norm(e);return t.trim()&&n.some(x=>x.includes(t))})};
 const TOPO=150,universo=k=>D[k].filter(j=>permitido(j)&&(!$('ssem').checked||!j.ptbr)).slice(0,TOPO);
 function visiveis(){
- const q=norm($('busca').value).trim(),g=$('genero').value,b=aba=='lancados'?$('br').value:'',o=$('ordem').value;
- const r=universo(aba).filter(j=>(!q||norm([j.nome,...j.editora,...j.dev].join(' ')).includes(q))&&(!g||j.generos.includes(g))&&(!b||(b=='top'?j.br>0:j.br===0))
+ const q=norm($('busca').value).trim(),o=$('ordem').value;
+ const r=universo(aba).filter(j=>(!q||norm([j.nome,...j.editora,...j.dev].join(' ')).includes(q))
   &&($('novos').value==''||j.fresco&&($('novos').value=='0'?j.desde==em:Date.now()-new Date(j.desde)<864e5*$('novos').value)));
  const pot=(a,b)=>aba=='lancados'?b.copias-a.copias:a.posicao-b.posicao;
  return r.sort(o=='br'&&aba=='lancados'?(a,b)=>(b.br??-1)-(a.br??-1)||pot(a,b):o=='nome'?(a,b)=>a.nome.localeCompare(b.nome):o=='nid'?(a,b)=>b.idiomas.length-a.idiomas.length||pot(a,b):o=='desde'?(a,b)=>String(b.desde).localeCompare(String(a.desde))||pot(a,b):pot)}
-const filtrado=()=>$('busca').value||$('genero').value||(aba=='lancados'&&$('br').value)||$('novos').value;
+const filtrado=()=>$('busca').value||$('novos').value;
 function linha(j,max){
  const l=aba=='lancados',site=/^https?:\/\//.test(j.site)?j.site:'',mail=/^[^\s@<>"]+@[^\s@<>"]+$/.test(j.email)?j.email:'',mlink=!mail&&/^https:\/\//.test(j.email)?j.email:'';
  const dev=j.dev.filter(d=>!j.editora.includes(d)).join(', ');
@@ -129,7 +125,7 @@ function linha(j,max){
  <td data-l="Contato"><div>${mail?`<a href="mailto:${esc(mail)}">${esc(mail)}</a>`:mlink?`<a href="${esc(mlink)}" target="_blank" rel="noopener">Página de suporte</a>`:''}${site?`<small><a href="${esc(site)}" target="_blank" rel="noopener">Site oficial</a></small>`:''}${!mail&&!mlink&&!site?'Não informado':''}</div></td></tr>`}
 function pinta(){
  const v=visiveis(),total=universo(aba).length,l=aba=='lancados';
- $('hnum').textContent=l?'Cópias vendidas (est.)':'Ranking de wishlist';$('lbr').hidden=!l;document.querySelector('table').classList.toggle('semb',!l);
+ $('hnum').textContent=l?'Cópias vendidas (est.)':'Ranking de wishlist';document.querySelector('#ordem [value=br]').hidden=!l;document.querySelector('table').classList.toggle('semb',!l);
  $('t-lancados').setAttribute('aria-selected',l);$('t-nao').setAttribute('aria-selected',!l);
  for(const[k,id,t]of[['lancados','t-lancados','Lançados'],['nao','t-nao','Não lançados']]){const n=universo(k).filter(j=>j.novo).length;$(id).innerHTML=t+(n?`<b>${n} ${n==1?'novo':'novos'}</b>`:'')}
  const max=Math.max(1,...v.map(j=>j.copias||0));
@@ -146,12 +142,10 @@ $('lexc').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const n=
 $('fexc').onsubmit=e=>{e.preventDefault();exclui($('nova').value);$('nova').value=''};
 
 try{excl=JSON.parse(localStorage.getItem('radar-excl'))||[]}catch{}
-// Escolher "Brasil no top 3" já ordena do maior para o menor percentual; sair dele volta ao padrão.
-const ordemBR=()=>{if($('br').value=='top')$('ordem').value='br';else if($('ordem').value=='br')$('ordem').value='num'};
-const guarda=()=>{try{localStorage.setItem('radar-steam',JSON.stringify({v:2,aba,c:CAMPOS.map(i=>$(i).value),k:CHK.map(i=>$(i).checked)}))}catch{}};
-try{const s=JSON.parse(localStorage.getItem('radar-steam'));if(s){aba=s.aba=='nao'?'nao':'lancados';CAMPOS.forEach((i,n)=>{$(i).value=s.c[n]??''});$('genero').dataset.q=s.c[1];CHK.forEach((i,n)=>$(i).checked=!!s.k[n]);if(!s.v)ordemBR()}}catch{}
-for(const i of[...CAMPOS,...CHK])$(i).addEventListener('input',()=>{if(i=='br')ordemBR();delete $('genero').dataset.q;pinta();guarda()});
-$('limpar').onclick=()=>{$('busca').value='';$('genero').value='';$('br').value='';ordemBR();$('novos').value='';pinta();guarda()};
+const guarda=()=>{try{localStorage.setItem('radar-steam',JSON.stringify({v:3,aba,c:CAMPOS.map(i=>$(i).value),k:CHK.map(i=>$(i).checked)}))}catch{}};
+try{const s=JSON.parse(localStorage.getItem('radar-steam'));if(s){aba=s.aba=='nao'?'nao':'lancados';const c=s.v==3?s.c:[s.c[0],s.c[3],s.c[4]];CAMPOS.forEach((i,n)=>{$(i).value=c[n]??''});if(!$('ordem').value)$('ordem').value='num';CHK.forEach((i,n)=>$(i).checked=!!s.k[n])}}catch{}
+for(const i of[...CAMPOS,...CHK])$(i).addEventListener('input',()=>{pinta();guarda()});
+$('limpar').onclick=()=>{$('busca').value='';$('novos').value='';pinta();guarda()};
 $('t-lancados').onclick=()=>{aba='lancados';pinta();guarda()};$('t-nao').onclick=()=>{aba='nao';pinta();guarda()};
 
 $('exportar').onclick=async()=>{
@@ -173,7 +167,7 @@ function abre(d,pa){d.lancados.forEach(j=>j.br=pa[j.id]?.br??null);em=d.em;fixas
  $('quando').textContent=`Atualizada em ${hora(em)}`;
  const velha=Date.now()-new Date(em)>60*36e5;$('aviso').hidden=!velha;$('aviso').textContent=velha?'A lista está há mais de dois dias sem atualizar. Se você está com internet, toque em “Atualizar agora no GitHub”, no fim da página.':'';
  $('fixas').firstElementChild.textContent=`${fixas.length} empresas excluídas em todos os aparelhos`;$('fixas').children[1].textContent=fixas.join(', ');
- mostra(true);generos();pinta()}
+ mostra(true);pinta()}
 function mostra(v){document.querySelector('main').hidden=document.querySelector('.exc').hidden=document.querySelector('.tabs').hidden=!v;if(!v)$('exportar').disabled=true}
 async function busca(){
  let d,pa={};try{d=await baixa();pa=await fetch('paises.json',{cache:'no-cache'}).then(x=>x.ok?x.json():{}).catch(()=>({}))}catch(e){if(!carregou)$('quando').textContent=e.status==404?'A primeira coleta ainda não terminou. Volte em uns 10 minutos.':'Sem internet e sem cópia guardada neste aparelho.';return}
