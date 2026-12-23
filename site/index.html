@@ -47,7 +47,6 @@ td a.nome{font-weight:600;color:var(--ink);text-decoration-color:var(--sky);text
 .bar{height:6px;border-radius:3px;background:var(--soft);margin:5px 0}.bar i{display:block;height:100%;border-radius:3px;background:#4fb3e8}
 .tira{display:block;border:0;padding:4px 0;min-height:32px;font-size:13px;color:var(--link);text-decoration:underline;text-underline-offset:3px}
 summary{cursor:pointer}td summary{white-space:nowrap}
-#porta{max-width:440px;padding-block:40px 80px}#porta p{margin:10px 0 18px}#porta form{display:grid;gap:12px}#porta input{display:block;width:100%;min-height:48px;margin-top:4px;padding:8px 12px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}#erro{color:light-dark(#a3330a,#ffb58a);margin:0!important}
 #fixas{margin-top:14px}#fixas p{margin-top:8px}
 #vazio{padding:48px 0;text-align:center;color:var(--dim)}
 .exc{background:var(--soft);padding-block:30px;margin-top:36px}
@@ -66,7 +65,6 @@ footer{padding-block:24px 48px;color:var(--dim);font-size:14px}footer p{max-widt
  <div id="aviso" role="status" hidden></div>
  <div class="tabs" role="tablist" hidden><button role="tab" id="t-lancados" aria-selected="true">Lançados</button><button role="tab" id="t-nao" aria-selected="false">Não lançados</button></div>
 </div></header>
-<section id="porta" class="in" hidden><h2>Entrar</h2><p>Digite a senha que você cadastrou. Este aparelho vai lembrar dela.</p><form id="fsenha"><label>Senha<input id="senha" type="password" autocomplete="current-password" required></label><button class="main">Abrir o Radar</button><p id="erro" role="alert"></p></form></section>
 <main class="in" hidden>
  <div class="fil">
   <label>Buscar jogo ou empresa<input id="busca" type="search" autocomplete="off"></label>
@@ -85,7 +83,7 @@ footer{padding-block:24px 48px;color:var(--dim);font-size:14px}footer p{max-widt
  <p>Jogos publicados ou desenvolvidos por estas empresas não aparecem. Basta parte do nome: “Sony” também tira “Sony Interactive Entertainment”. O que você excluir aqui vale só para este aparelho.</p>
  <form id="fexc"><label>Nome da empresa<input id="nova" autocomplete="off"></label><button>Excluir empresa</button></form>
  <div id="lexc"></div><details id="fixas"><summary></summary><p></p><p><a id="editar" target="_blank" rel="noopener" hidden>Editar a lista de todos os aparelhos</a></p></details></div></section>
-<footer class="in"><p>Cópias vendidas e posição no ranking de wishlist são estimativas do <a href="https://gamalytic.com">Gamalytic</a>. Use para priorizar, não para citar a um cliente. Idiomas, situação de lançamento e contato vêm da página de cada jogo na Steam no dia da atualização.</p><p>“Novo” é o jogo que entrou na lista nos últimos 7 dias e nunca tinha aparecido antes. Cada lista traz os 100 primeiros jogos que atendem aos critérios.</p><p>A lista se atualiza sozinha todo dia. <a id="agora" target="_blank" rel="noopener" hidden>Atualizar agora no GitHub</a></p><p><button class="tira" id="sair">Esquecer a senha neste aparelho</button></p></footer>
+<footer class="in"><p>Cópias vendidas e posição no ranking de wishlist são estimativas do <a href="https://gamalytic.com">Gamalytic</a>. Use para priorizar, não para citar a um cliente. Idiomas, situação de lançamento e contato vêm da página de cada jogo na Steam no dia da atualização.</p><p>“Novo” é o jogo que entrou na lista nos últimos 7 dias e nunca tinha aparecido antes. Cada lista traz os 100 primeiros jogos que atendem aos critérios.</p><p>A lista se atualiza sozinha todo dia. <a id="agora" target="_blank" rel="noopener" hidden>Atualizar agora no GitHub</a></p></footer>
 <div id="toast" role="status" hidden><span></span><button id="desfazer">Desfazer</button></div>
 <script src="vendor/xlsx.full.min.js" defer></script>
 <script>
@@ -167,36 +165,23 @@ pintaExcl();
 const m=/^([^.]+)\.github\.io$/.exec(location.hostname),rp=location.pathname.split('/')[1];
 if(m&&rp){const u=`https://github.com/${m[1]}/${rp}`;$('agora').href=u+'/actions/workflows/atualizar.yml';$('editar').href=u+'/edit/main/exclusoes.txt';$('agora').hidden=$('editar').hidden=false}
 
-// A chave fica neste aparelho como objeto não exportável; a senha em si não é guardada.
-const bd=()=>new Promise((ok,no)=>{const q=indexedDB.open('radar',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
-const loja=async(modo,f)=>{const b=await bd();return new Promise((ok,no)=>{const t=b.transaction('k',modo),q=f(t.objectStore('k'));t.oncomplete=()=>{b.close();ok(q.result)};t.onerror=()=>no(t.error)})};
-const un=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
-let env=null,ch=null;
 const baixa=async()=>{const x=await fetch('dados.json',{cache:'no-cache'});if(!x.ok)throw Object.assign(Error(),{status:x.status});return x.json()};
-async function deriva(senha){const b=await crypto.subtle.importKey('raw',new TextEncoder().encode(senha.trim()),'PBKDF2',false,['deriveKey']);
- return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(env.salt),iterations:env.iter},b,{name:'AES-GCM',length:256},false,['decrypt'])}
-async function abre(k){const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(env.iv)},k,un(env.dados))));
- em=d.em;fixas=d.empresas;const fr=j=>{j.fresco=j.desde>d.base;j.novo=j.fresco&&Date.now()-new Date(j.desde)<7*864e5;return j};
+function abre(d){em=d.em;fixas=d.empresas;const fr=j=>{j.fresco=j.desde>d.base;j.novo=j.fresco&&Date.now()-new Date(j.desde)<7*864e5;return j};
  D.lancados=d.lancados.map(fr);D.nao=d.nao.map(fr);carregou=true;
  $('quando').textContent=`Atualizada em ${hora(em)}`;
  const velha=Date.now()-new Date(em)>60*36e5;$('aviso').hidden=!velha;$('aviso').textContent=velha?'A lista está há mais de dois dias sem atualizar. Se você está com internet, toque em “Atualizar agora no GitHub”, no fim da página.':'';
  $('fixas').firstElementChild.textContent=`${fixas.length} empresas excluídas em todos os aparelhos`;$('fixas').children[1].textContent=fixas.join(', ');
  mostra(true);generos();pinta()}
-function mostra(v){$('porta').hidden=v;document.querySelector('main').hidden=document.querySelector('.exc').hidden=document.querySelector('.tabs').hidden=!v;$('sair').hidden=!v;if(!v)$('exportar').disabled=true}
+function mostra(v){document.querySelector('main').hidden=document.querySelector('.exc').hidden=document.querySelector('.tabs').hidden=!v;if(!v)$('exportar').disabled=true}
 async function busca(){
- try{env=await baixa()}catch(e){if(!carregou){$('quando').textContent=e.status==404?'A primeira coleta ainda não terminou. Volte em uns 10 minutos.':'Sem internet e sem cópia guardada neste aparelho.'}return}
- if(ch)try{return await abre(ch)}catch{ch=null}
- $('quando').textContent='';mostra(false)}
-$('fsenha').onsubmit=async e=>{e.preventDefault();$('erro').textContent='Abrindo…';
- try{const k=await deriva($('senha').value);await abre(k);ch=k;$('senha').value='';$('erro').textContent='';await loja('readwrite',s=>s.put(k,'chave')).catch(()=>toast('Este aparelho não consegue lembrar a senha.'))}
- catch{$('erro').textContent='Senha incorreta. Confira e tente de novo.'}};
-$('sair').onclick=async()=>{await loja('readwrite',s=>s.delete('chave')).catch(()=>{});location.reload()};
+ let d;try{d=await baixa()}catch(e){if(!carregou)$('quando').textContent=e.status==404?'A primeira coleta ainda não terminou. Volte em uns 10 minutos.':'Sem internet e sem cópia guardada neste aparelho.';return}
+ abre(d)}
 let pedeInst;addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedeInst=e;$('instalar').hidden=false});
 $('instalar').onclick=async()=>{pedeInst.prompt();await pedeInst.userChoice;$('instalar').hidden=true};
 addEventListener('appinstalled',()=>$('instalar').hidden=true);
 let ult=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&carregou&&Date.now()-ult>36e5){ult=Date.now();busca()}});
 navigator.serviceWorker?.register('sw.js').catch(()=>{});
-mostra(false);$('porta').hidden=true;$('quando').textContent='Carregando a lista…';
-loja('readonly',s=>s.get('chave')).then(k=>ch=k||null,()=>{}).then(busca);
+mostra(false);$('quando').textContent='Carregando a lista…';
+busca();
 }
 </script></body></html>

@@ -1,4 +1,4 @@
-// Rede primeiro; sem internet, usa a última cópia guardada (os dados ficam cifrados também aqui).
+// Rede primeiro; sem internet, usa a última cópia guardada.
 const C='radar-1',BASE=['./','index.html','manifest.webmanifest','icone-192.png','vendor/xlsx.full.min.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
