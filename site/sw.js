@@ -1,5 +1,5 @@
 // Rede primeiro; sem internet, usa a última cópia guardada.
-const C='radar-1',BASE=['./','index.html','manifest.webmanifest','icone-192.png','vendor/xlsx.full.min.js'];
+const C='radar-steam-1',BASE=['./','index.html','manifest.webmanifest','icone-192.png','vendor/xlsx.full.min.js','fontes/nunito-latin-wght-normal.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{

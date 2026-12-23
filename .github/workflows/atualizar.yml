@@ -5,6 +5,11 @@ on:
     - cron: "23 8 * * *"
     - cron: "47 14 * * *"
   workflow_dispatch:
+    inputs:
+      coletar:
+        description: Buscar dados novos (desmarque para só republicar o site)
+        type: boolean
+        default: true
 permissions:
   contents: write
   pages: write
@@ -25,7 +30,7 @@ jobs:
           python-version: "3.12"
       - name: Coletar
         env:
-          FORCAR: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          FORCAR: ${{ inputs.coletar && '1' || '0' }}
         run: python coleta/atualizar.py
       - name: Guardar os dados
         run: |

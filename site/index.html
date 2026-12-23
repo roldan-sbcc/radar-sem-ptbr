@@ -1,50 +1,50 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<title>Radar sem PT-BR</title>
+<title>Radar Steam</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#4fb3e8"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><meta name="apple-mobile-web-app-title" content="Radar">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#213451"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><meta name="apple-mobile-web-app-title" content="Radar Steam">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e9f1f8);--dim:light-dark(#50627a,#a3b5c8);--line:light-dark(#d5e0ea,#25384f);--soft:light-dark(#eaf5fc,#13253a);--sky:light-dark(#4fb3e8,#17547a);--skyink:light-dark(#10223a,#fff);--hot:#ff7a1a;--link:light-dark(#0b5f94,#7cc8f2)}
+@font-face{font-family:Nunito;src:url(fontes/nunito-cyrillic-wght-normal.woff2) format("woff2");font-weight:200 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Nunito;src:url(fontes/nunito-latin-ext-wght-normal.woff2) format("woff2");font-weight:200 1000;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:Nunito;src:url(fontes/nunito-latin-wght-normal.woff2) format("woff2");font-weight:200 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+:root{color-scheme:light dark;--navy:#213451;--rosa:#ec4074;--azul:#4753ff;--ama:#ffde21;--verde:#5ff08c;--bg:light-dark(#fff,#142136);--ink:light-dark(#213451,#eef2fa);--dim:light-dark(#566680,#aab7cc);--line:light-dark(#d9deea,#34486a);--soft:light-dark(#eef0ff,#213451);--link:light-dark(#4753ff,#a9b0ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.05;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,b{font-weight:900}h1,h2{line-height:1.05;margin:0}
 h1{font-size:clamp(32px,5vw,46px)}h2{font-size:22px}
 p{margin:0}a{color:var(--link)}
 .in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
-header{background:var(--sky);color:var(--skyink);padding-block:clamp(22px,3vw,38px) 0}
+header{background:var(--navy);color:#fff;padding-block:clamp(22px,3vw,38px) 0}
 .top{padding-bottom:26px;display:flex;flex-wrap:wrap;gap:18px 32px;align-items:end;justify-content:space-between}
 .top p{margin-top:8px}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 button,select,input{font:inherit;color:inherit}
 button{min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid currentColor;background:none;cursor:pointer;font-weight:500}
 button:disabled{opacity:.6;cursor:default}
-.main{background:#10223a;color:#fff;border-color:#10223a;font-weight:600}
-:root[data-theme=dark] .main{background:#fff;color:#10223a;border-color:#fff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .main{background:#fff;color:#10223a;border-color:#fff}}
-:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.main{background:var(--ama);color:var(--navy);border-color:var(--ama);font-weight:900}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
 #aviso{margin-bottom:22px;padding:12px 16px;border-radius:8px;background:var(--bg);color:var(--ink)}
 .tabs{display:flex;gap:4px}
-.tabs button{border:0;border-radius:10px 10px 0 0;padding:10px 18px;font-weight:600}
+.tabs button{border:0;border-radius:10px 10px 0 0;padding:10px 18px;font-weight:900}
 .tabs [aria-selected=true]{background:var(--bg);color:var(--ink)}
-.tabs b{color:#10223a;background:var(--hot);border-radius:20px;padding:1px 8px;font-size:13px;margin-left:6px;white-space:nowrap}
+.tabs b{color:var(--navy);background:var(--ama);border-radius:20px;padding:1px 8px;font-size:13px;margin-left:6px;white-space:nowrap}
 .fil{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;padding-block:22px 12px}
 .fil label{font-size:14px;color:var(--dim)}
 .fil select,.fil input,#nova{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px 12px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .chk{display:flex;flex-wrap:wrap;gap:4px 22px}
 .chk label{display:flex;align-items:center;gap:8px;min-height:44px}
-.chk input{width:20px;height:20px;accent-color:#0b5f94}
+.chk .dest{font-weight:900}.chk input{width:20px;height:20px;accent-color:var(--azul)}
 .sum{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding-block:8px 14px;border-bottom:2px solid var(--ink)}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{text-align:left;font-size:14px;font-weight:500;color:var(--dim);padding:10px 14px 10px 0}
 td{vertical-align:top;padding:13px 14px 13px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
 th:nth-child(1){width:26%}th:nth-child(2){width:19%}th:nth-child(3){width:14%}th:nth-child(4){width:12%}th:nth-child(5){width:10%}
 td:last-child{font-size:14px}td small{display:block;font-size:13px;color:var(--dim)}
-td a.nome{font-weight:600;color:var(--ink);text-decoration-color:var(--sky);text-underline-offset:3px}
-.novo{background:var(--hot);color:#10223a;font-size:13px;font-weight:600;border-radius:4px;padding:1px 7px;margin-left:6px}
-.bar{height:6px;border-radius:3px;background:var(--soft);margin:5px 0}.bar i{display:block;height:100%;border-radius:3px;background:#4fb3e8}
+td a.nome{font-weight:900;color:var(--ink);text-decoration-color:var(--azul);text-underline-offset:3px}
+.novo,.lang{display:inline-block;color:#141f31;font-size:13px;font-weight:900;border-radius:4px;padding:0 7px}.novo{background:var(--ama);margin-left:6px}.lang{background:var(--verde)}.lang.sem{background:var(--rosa)}
+.bar{height:6px;border-radius:3px;background:var(--soft);margin:5px 0}.bar i{display:block;height:100%;border-radius:3px;background:var(--azul)}
 .tira{display:block;border:0;padding:4px 0;min-height:32px;font-size:13px;color:var(--link);text-decoration:underline;text-underline-offset:3px}
 summary{cursor:pointer}td summary{white-space:nowrap}
 #fixas{margin-top:14px}#fixas p{margin-top:8px}
@@ -55,12 +55,12 @@ summary{cursor:pointer}td summary{white-space:nowrap}
 #lexc{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 #lexc button{min-height:44px;padding:6px 14px;border-color:var(--line);background:var(--bg);font-size:15px}
 footer{padding-block:24px 48px;color:var(--dim);font-size:14px}footer p{max-width:80ch;margin-bottom:8px}
-#toast{position:fixed;left:16px;right:16px;margin-inline:auto;width:fit-content;bottom:18px;background:#10223a;color:#fff;border:1px solid #4fb3e8;border-radius:10px;padding:8px 10px 8px 18px;display:flex;gap:14px;align-items:center;max-width:calc(100vw - 32px);z-index:5}
+#toast{position:fixed;left:16px;right:16px;margin-inline:auto;width:fit-content;bottom:18px;background:var(--navy);color:#fff;border:1px solid var(--ama);border-radius:10px;padding:8px 10px 8px 18px;display:flex;gap:14px;align-items:center;max-width:calc(100vw - 32px);z-index:5}
 @media(max-width:900px){.fil{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.tabs button{flex:1;padding:10px 8px}table,tbody{display:block}thead{display:none}tr{display:grid;border-top:1px solid var(--line);padding-block:12px}td{border:0;padding:3px 0}td:not(:first-child){display:grid;grid-template-columns:6.5em 1fr;gap:4px}td:not(:first-child)::before{content:attr(data-l);color:var(--dim);font-size:13px;padding-top:2px}}
 </style></head><body>
 <header><div class="in">
- <div class="top"><div><h1>Jogos da Steam sem PT-BR</h1><p id="quando"></p></div>
+ <div class="top"><div><h1>Radar Steam</h1><p id="quando"></p></div>
  <div class="acts"><button id="instalar" hidden>Instalar app</button><button id="exportar" class="main" disabled>Exportar planilha</button></div></div>
  <div id="aviso" role="status" hidden></div>
  <div class="tabs" role="tablist" hidden><button role="tab" id="t-lancados" aria-selected="true">Lançados</button><button role="tab" id="t-nao" aria-selected="false">Não lançados</button></div>
@@ -74,7 +74,7 @@ footer{padding-block:24px 48px;color:var(--dim);font-size:14px}footer p{max-widt
   <label>Entrou na lista<select id="novos"><option value="">Qualquer data</option><option value="0">Na última atualização</option><option value="7">Nos últimos 7 dias</option><option value="30">Nos últimos 30 dias</option></select></label>
   <label>Ordenar por<select id="ordem"><option value="num">Maior potencial</option><option value="desde">Entrou na lista há menos tempo</option><option value="nid">Mais idiomas</option><option value="nome">Nome</option></select></label>
  </div>
- <div class="chk"><label><input type="checkbox" id="semail">Só com e-mail de contato</label><label><input type="checkbox" id="sadulto">Ocultar conteúdo adulto</label></div>
+ <div class="chk"><label class="dest"><input type="checkbox" id="ssem">Só jogos sem PT-BR</label><label><input type="checkbox" id="semail">Só com e-mail de contato</label><label><input type="checkbox" id="sadulto">Ocultar conteúdo adulto</label></div>
  <div class="sum"><p id="conta" aria-live="polite"></p><button id="limpar" hidden>Limpar filtros</button></div>
  <table><thead><tr><th>Jogo</th><th>Empresa</th><th id="hnum"></th><th>Lançamento</th><th>Idiomas</th><th>Contato</th></tr></thead><tbody id="corpo"></tbody></table>
  <p id="vazio" hidden></p>
@@ -83,7 +83,7 @@ footer{padding-block:24px 48px;color:var(--dim);font-size:14px}footer p{max-widt
  <p>Jogos publicados ou desenvolvidos por estas empresas não aparecem. Basta parte do nome: “Sony” também tira “Sony Interactive Entertainment”. O que você excluir aqui vale só para este aparelho.</p>
  <form id="fexc"><label>Nome da empresa<input id="nova" autocomplete="off"></label><button>Excluir empresa</button></form>
  <div id="lexc"></div><details id="fixas"><summary></summary><p></p><p><a id="editar" target="_blank" rel="noopener" hidden>Editar a lista de todos os aparelhos</a></p></details></div></section>
-<footer class="in"><p>Cópias vendidas e posição no ranking de wishlist são estimativas do <a href="https://gamalytic.com">Gamalytic</a>. Use para priorizar, não para citar a um cliente. Idiomas, situação de lançamento e contato vêm da página de cada jogo na Steam no dia da atualização.</p><p>“Novo” é o jogo que entrou na lista nos últimos 7 dias e nunca tinha aparecido antes. Cada lista traz os 100 primeiros jogos que atendem aos critérios.</p><p>A lista se atualiza sozinha todo dia. <a id="agora" target="_blank" rel="noopener" hidden>Atualizar agora no GitHub</a></p></footer>
+<footer class="in"><p>Cópias vendidas e posição no ranking de wishlist são estimativas do <a href="https://gamalytic.com">Gamalytic</a>. Use para priorizar, não para citar a um cliente. Idiomas, situação de lançamento e contato vêm da página de cada jogo na Steam no dia da atualização.</p><p>“Novo” é o jogo que entrou na lista nos últimos 7 dias e nunca tinha aparecido antes. Cada aba mostra os 150 primeiros jogos, com ou sem PT-BR. Ao marcar “Só jogos sem PT-BR”, ela mostra os 150 primeiros sem o idioma.</p><p>A lista se atualiza sozinha todo dia. <a id="agora" target="_blank" rel="noopener" hidden>Atualizar agora no GitHub</a></p></footer>
 <div id="toast" role="status" hidden><span></span><button id="desfazer">Desfazer</button></div>
 <script src="vendor/xlsx.full.min.js" defer></script>
 <script>
@@ -92,7 +92,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const norm=s=>' '+String(s??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}_]+/gu,' ').trim()+' ';
 const N=new Intl.NumberFormat('pt-BR');
-const IDI={English:'Inglês',French:'Francês',German:'Alemão',Italian:'Italiano','Spanish - Spain':'Espanhol (Espanha)','Spanish - Latin America':'Espanhol (América Latina)',Japanese:'Japonês',Korean:'Coreano','Simplified Chinese':'Chinês simplificado','Traditional Chinese':'Chinês tradicional',Russian:'Russo',Polish:'Polonês',Turkish:'Turco',Ukrainian:'Ucraniano','Portuguese - Portugal':'Português (Portugal)',Arabic:'Árabe',Czech:'Tcheco',Dutch:'Holandês',Swedish:'Sueco',Danish:'Dinamarquês',Norwegian:'Norueguês',Finnish:'Finlandês',Hungarian:'Húngaro',Thai:'Tailandês',Vietnamese:'Vietnamita',Indonesian:'Indonésio',Greek:'Grego',Romanian:'Romeno',Bulgarian:'Búlgaro',Kazakh:'Cazaque',Hindi:'Hindi',Malay:'Malaio',Catalan:'Catalão'};
+const IDI={'Portuguese - Brazil':'Português (Brasil)',English:'Inglês',French:'Francês',German:'Alemão',Italian:'Italiano','Spanish - Spain':'Espanhol (Espanha)','Spanish - Latin America':'Espanhol (América Latina)',Japanese:'Japonês',Korean:'Coreano','Simplified Chinese':'Chinês simplificado','Traditional Chinese':'Chinês tradicional',Russian:'Russo',Polish:'Polonês',Turkish:'Turco',Ukrainian:'Ucraniano','Portuguese - Portugal':'Português (Portugal)',Arabic:'Árabe',Czech:'Tcheco',Dutch:'Holandês',Swedish:'Sueco',Danish:'Dinamarquês',Norwegian:'Norueguês',Finnish:'Finlandês',Hungarian:'Húngaro',Thai:'Tailandês',Vietnamese:'Vietnamita',Indonesian:'Indonésio',Greek:'Grego',Romanian:'Romeno',Bulgarian:'Búlgaro',Kazakh:'Cazaque',Hindi:'Hindi',Malay:'Malaio',Catalan:'Catalão'};
 const GEN={Action:'Ação',Adventure:'Aventura',Casual:'Casual',Indie:'Indie','Massively Multiplayer':'MMO',Racing:'Corrida',RPG:'RPG',Simulation:'Simulação',Sports:'Esportes',Strategy:'Estratégia','Free To Play':'Gratuito','Early Access':'Acesso antecipado'};
 const MES={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12},p2=n=>String(n).padStart(2,'0');
 function dataBR(s){let m;
@@ -104,19 +104,20 @@ function dataBR(s){let m;
 const hora=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})};
 const dia=iso=>hora(iso).slice(0,10);
 const D={lancados:[],nao:[]};let aba='lancados',excl=[],fixas=[],em='',carregou=false;
-const CAMPOS=['busca','genero','min','nid','ordem','novos'],CHK=['semail','sadulto'];
+const CAMPOS=['busca','genero','min','nid','ordem','novos'],CHK=['semail','sadulto','ssem'];
 
 function generos(){const v=$('genero').value||$('genero').dataset.q||'',s=new Set;[...D.lancados,...D.nao].forEach(j=>j.generos.forEach(g=>s.add(g)));
  const o=[...s].sort((a,b)=>(GEN[a]??a).localeCompare(GEN[b]??b));$('genero').innerHTML='<option value="">Todos</option>'+o.map(g=>`<option value="${esc(g)}">${esc(GEN[g]??g)}</option>`).join('');$('genero').value=o.includes(v)?v:''}
 const permitido=j=>{const n=[...j.editora,...j.dev].map(norm);return![...excl,...fixas].some(e=>{const t=norm(e);return t.trim()&&n.some(x=>x.includes(t))})};
+const TOPO=150,universo=k=>D[k].filter(j=>permitido(j)&&(!$('ssem').checked||!j.ptbr)).slice(0,TOPO);
 function visiveis(){
  const q=norm($('busca').value).trim(),g=$('genero').value,mn=aba=='lancados'?+$('min').value:0,k=$('nid').value,o=$('ordem').value;
- const r=D[aba].filter(j=>permitido(j)&&(!q||norm([j.nome,...j.editora,...j.dev].join(' ')).includes(q))&&(!g||j.generos.includes(g))&&(!mn||j.copias>=mn)
+ const r=universo(aba).filter(j=>(!q||norm([j.nome,...j.editora,...j.dev].join(' ')).includes(q))&&(!g||j.generos.includes(g))&&(!mn||j.copias>=mn)
   &&(!k||(k=='1'?j.idiomas.length==1:k=='2'?j.idiomas.length>1&&j.idiomas.length<6:j.idiomas.length>5))
   &&($('novos').value==''||j.fresco&&($('novos').value=='0'?j.desde==em:Date.now()-new Date(j.desde)<864e5*$('novos').value))&&(!$('semail').checked||j.email)&&(!$('sadulto').checked||!j.adulto));
  const pot=(a,b)=>aba=='lancados'?b.copias-a.copias:a.posicao-b.posicao;
  return r.sort(o=='nome'?(a,b)=>a.nome.localeCompare(b.nome):o=='nid'?(a,b)=>b.idiomas.length-a.idiomas.length||pot(a,b):o=='desde'?(a,b)=>String(b.desde).localeCompare(String(a.desde))||pot(a,b):pot)}
-const filtrado=()=>$('busca').value||$('genero').value||(aba=='lancados'&&$('min').value!='0')||$('nid').value||$('novos').value||CHK.some(c=>$(c).checked);
+const filtrado=()=>$('busca').value||$('genero').value||(aba=='lancados'&&$('min').value!='0')||$('nid').value||$('novos').value||CHK.some(c=>c!='ssem'&&$(c).checked);
 function linha(j,max){
  const l=aba=='lancados',site=/^https?:\/\//.test(j.site)?j.site:'',mail=/^[^\s@<>"]+@[^\s@<>"]+$/.test(j.email)?j.email:'',mlink=!mail&&/^https:\/\//.test(j.email)?j.email:'';
  const dev=j.dev.filter(d=>!j.editora.includes(d)).join(', ');
@@ -125,16 +126,16 @@ function linha(j,max){
  <td data-l="Empresa"><div>${esc(j.editora.join(', ')||'Não informada')}${dev?`<small>Dev: ${esc(dev)}</small>`:''}<button class="tira" data-e="${esc(j.editora[0]||j.dev[0]||'')}">Excluir empresa</button></div></td>
  <td data-l="${l?'Vendas':'Wishlist'}">${num}</td>
  <td data-l="Lançamento"><div>${esc(dataBR(j.data))}${j.ea?'<small>Acesso antecipado</small>':''}</div></td>
- <td data-l="Idiomas"><details><summary>${j.idiomas.length} ${j.idiomas.length==1?'idioma':'idiomas'}</summary><small>${esc(j.idiomas.map(i=>IDI[i]??i).join(', '))}</small></details></td>
+ <td data-l="Idiomas"><div><span class="lang${j.ptbr?'':' sem'}">${j.ptbr?'Tem PT-BR':'Sem PT-BR'}</span><details><summary>${j.idiomas.length} ${j.idiomas.length==1?'idioma':'idiomas'}</summary><small>${esc(j.idiomas.map(i=>IDI[i]??i).join(', '))}</small></details></div></td>
  <td data-l="Contato"><div>${mail?`<a href="mailto:${esc(mail)}">${esc(mail)}</a>`:mlink?`<a href="${esc(mlink)}" target="_blank" rel="noopener">Página de suporte</a>`:''}${site?`<small><a href="${esc(site)}" target="_blank" rel="noopener">Site oficial</a></small>`:''}${!mail&&!mlink&&!site?'Não informado':''}</div></td></tr>`}
 function pinta(){
- const v=visiveis(),total=D[aba].filter(permitido).length,l=aba=='lancados';
+ const v=visiveis(),total=universo(aba).length,l=aba=='lancados';
  $('hnum').textContent=l?'Cópias vendidas (est.)':'Ranking de wishlist';$('lmin').hidden=!l;
  $('t-lancados').setAttribute('aria-selected',l);$('t-nao').setAttribute('aria-selected',!l);
- for(const[k,id,t]of[['lancados','t-lancados','Lançados'],['nao','t-nao','Não lançados']]){const n=D[k].filter(j=>j.novo&&permitido(j)).length;$(id).innerHTML=t+(n?`<b>${n} ${n==1?'novo':'novos'}</b>`:'')}
+ for(const[k,id,t]of[['lancados','t-lancados','Lançados'],['nao','t-nao','Não lançados']]){const n=universo(k).filter(j=>j.novo).length;$(id).innerHTML=t+(n?`<b>${n} ${n==1?'novo':'novos'}</b>`:'')}
  const max=Math.max(1,...v.map(j=>j.copias||0));
  $('corpo').innerHTML=v.map(j=>linha(j,max)).join('');
- $('conta').textContent=total?(v.length==total?`${total} jogos`:`${v.length} de ${total} jogos`)+(l?' lançados nos últimos 6 meses':' ainda não lançados'):'';
+ $('conta').textContent=total?(v.length==total?`${total} jogos`:`${v.length} de ${total} jogos`)+(l?' lançados nos últimos 6 meses':' ainda não lançados')+($('ssem').checked?', sem PT-BR':', com e sem PT-BR'):'';
  $('limpar').hidden=!filtrado();$('exportar').disabled=!v.length;
  $('vazio').hidden=!!v.length;$('vazio').textContent=total?'Nenhum jogo com estes filtros.':''}
 let tt;function toast(t,desfaz){clearTimeout(tt);$('toast').hidden=false;$('toast').firstElementChild.textContent=t;$('desfazer').hidden=!desfaz;$('desfazer').onclick=()=>{$('toast').hidden=true;desfaz()};tt=setTimeout(()=>$('toast').hidden=true,8000)}
@@ -147,18 +148,18 @@ $('fexc').onsubmit=e=>{e.preventDefault();exclui($('nova').value);$('nova').valu
 
 try{excl=JSON.parse(localStorage.getItem('radar-excl'))||[]}catch{}
 const guarda=()=>{try{localStorage.setItem('radar',JSON.stringify({aba,c:CAMPOS.map(i=>$(i).value),k:CHK.map(i=>$(i).checked)}))}catch{}};
-try{const s=JSON.parse(localStorage.getItem('radar'));if(s){aba=s.aba=='nao'?'nao':'lancados';CAMPOS.forEach((i,n)=>{$(i).value=s.c[n]??''});$('genero').dataset.q=s.c[1];CHK.forEach((i,n)=>$(i).checked=s.k[n])}}catch{}
+try{const s=JSON.parse(localStorage.getItem('radar'));if(s){aba=s.aba=='nao'?'nao':'lancados';CAMPOS.forEach((i,n)=>{$(i).value=s.c[n]??''});$('genero').dataset.q=s.c[1];CHK.forEach((i,n)=>$(i).checked=!!s.k[n])}}catch{}
 for(const i of[...CAMPOS,...CHK])$(i).addEventListener('input',()=>{delete $('genero').dataset.q;pinta();guarda()});
-$('limpar').onclick=()=>{$('busca').value='';$('genero').value='';$('min').value='0';$('nid').value='';$('novos').value='';CHK.forEach(c=>$(c).checked=false);pinta();guarda()};
+$('limpar').onclick=()=>{$('busca').value='';$('genero').value='';$('min').value='0';$('nid').value='';$('novos').value='';CHK.forEach(c=>{if(c!='ssem')$(c).checked=false});pinta();guarda()};
 $('t-lancados').onclick=()=>{aba='lancados';pinta();guarda()};$('t-nao').onclick=()=>{aba='nao';pinta();guarda()};
 
 $('exportar').onclick=async()=>{
  if(!window.XLSX)return toast('A exportação ainda está carregando. Tente de novo em instantes.');
- const l=aba=='lancados',cab=['Jogo','Novo','Editora','Desenvolvedora','Porte (Gamalytic)',...(l?['Cópias vendidas (estimativa)','Nota na Steam (%)','Preço (US$)','Acesso antecipado']:['Posição no ranking de wishlist']),'Lançamento','Gêneros','Nº de idiomas','Idiomas','E-mail de contato','Site','Na lista desde','Página na Steam'];
- const lin=visiveis().map(j=>[j.nome,j.novo?'Sim':'Não',j.editora.join(', '),j.dev.join(', '),j.porte,...(l?[j.copias,j.nota,j.preco,j.ea?'Sim':'Não']:[j.posicao]),dataBR(j.data),j.generos.map(g=>GEN[g]??g).join(', '),j.idiomas.length,j.idiomas.map(i=>IDI[i]??i).join(', '),j.email,j.site,dia(j.desde),`https://store.steampowered.com/app/${j.id}/`]);
+ const l=aba=='lancados',cab=['Jogo','Tem PT-BR','Novo','Editora','Desenvolvedora','Porte (Gamalytic)',...(l?['Cópias vendidas (estimativa)','Nota na Steam (%)','Preço (US$)','Acesso antecipado']:['Posição no ranking de wishlist']),'Lançamento','Gêneros','Nº de idiomas','Idiomas','E-mail de contato','Site','Na lista desde','Página na Steam'];
+ const lin=visiveis().map(j=>[j.nome,j.ptbr?'Sim':'Não',j.novo?'Sim':'Não',j.editora.join(', '),j.dev.join(', '),j.porte,...(l?[j.copias,j.nota,j.preco,j.ea?'Sim':'Não']:[j.posicao]),dataBR(j.data),j.generos.map(g=>GEN[g]??g).join(', '),j.idiomas.length,j.idiomas.map(i=>IDI[i]??i).join(', '),j.email,j.site,dia(j.desde),`https://store.steampowered.com/app/${j.id}/`]);
  const s=XLSX.utils.aoa_to_sheet([cab,...lin]);s['!cols']=cab.map((c,i)=>({wch:i==0?38:Math.min(34,Math.max(12,c.length+2))}));s['!autofilter']={ref:s['!ref']};
  const w=XLSX.utils.book_new();XLSX.utils.book_append_sheet(w,s,l?'Lançados':'Não lançados');
- const h=new Date,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([XLSX.write(w,{type:'array',bookType:'xlsx'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download=`jogos-sem-ptbr-${l?'lancados':'nao-lancados'}-${h.getFullYear()}-${p2(h.getMonth()+1)}-${p2(h.getDate())}.xlsx`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
+ const h=new Date,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([XLSX.write(w,{type:'array',bookType:'xlsx'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download=`radar-steam-${$('ssem').checked?'sem-ptbr-':''}${l?'lancados':'nao-lancados'}-${h.getFullYear()}-${p2(h.getMonth()+1)}-${p2(h.getDate())}.xlsx`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
 
 pintaExcl();
 // Endereço do repositório, deduzido do endereço do GitHub Pages.

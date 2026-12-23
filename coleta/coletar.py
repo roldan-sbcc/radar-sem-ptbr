@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Coleta jogos da Steam sem PT-BR (Gamalytic grátis + reconferência na Steam).
+"""Coleta jogos da Steam, com e sem PT-BR (Gamalytic grátis + reconferência na Steam).
 
 Uso: python3 coletar.py PASTA
   Lê, se existirem:  PASTA/exclusoes.json  {"empresas": [...]}
@@ -11,8 +11,8 @@ import json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-ALVO = 100            # jogos por lista
-TETO_CANDIDATOS = 260 # máximo de consultas à Steam por lista
+ALVO = 150            # jogos com PT-BR e jogos sem PT-BR, em cada lista
+TETO_CANDIDATOS = 400 # máximo de candidatos de cada tipo, por lista
 ORCAMENTO = int(os.environ.get("ORCAMENTO", "540"))  # segundos por execução
 PAUSA = 1.55          # a Steam limita a cerca de 200 consultas a cada 5 minutos
 INICIO = time.time()
@@ -41,7 +41,7 @@ def excluida(empresas, termos):
 
 
 def candidatos(status, ordem, extra, termos):
-    achados = []
+    achados = {True: [], False: []}  # tem PT-BR segundo o Gamalytic?
     for pagina in range(4):
         q = {"limit": 1000, "page": pagina, "release_status": status, "sort": ordem, "sort_mode": "desc",
              "fields": "steamId,name,copiesSold,languages,publisherClass,publishers,developers,"
@@ -49,14 +49,14 @@ def candidatos(status, ordem, extra, termos):
         res = baixar("https://api.gamalytic.com/steam-games/list?" + urllib.parse.urlencode(q))["result"]
         for i, g in enumerate(res):
             g["posicao"] = pagina * 1000 + i + 1
-            if "Portuguese - Brazil" in (g.get("languages") or []) or g.get("publisherClass") == "AAA":
+            if g.get("publisherClass") == "AAA":
                 continue
             if excluida((g.get("publishers") or []) + (g.get("developers") or []), termos):
                 continue
-            achados.append(g)
-        if len(achados) >= TETO_CANDIDATOS or len(res) < 1000:
+            achados["Portuguese - Brazil" in (g.get("languages") or [])].append(g)
+        if min(map(len, achados.values())) >= TETO_CANDIDATOS or len(res) < 1000:
             break
-    return achados[:TETO_CANDIDATOS]
+    return [l[:TETO_CANDIDATOS] for l in achados.values()]
 
 
 def steam(appid, cache_dir):
@@ -84,7 +84,23 @@ def steam(appid, cache_dir):
     return info
 
 
-def montar(lista, lancado, cache_dir, termos):
+def montar(grupos, lancado, cache_dir, termos):
+    """Junta os grupos com e sem PT-BR; no fim, corta cada um em ALVO pela ordem do ranking."""
+    linhas, sem_resposta = [], 0
+    for lista in grupos:
+        achadas, falhas = conferir(lista, lancado, cache_dir, termos)
+        linhas += achadas
+        sem_resposta += falhas
+    linhas.sort(key=lambda l: -(l["copias"] or 0) if lancado else l["posicao"])
+    conta, saida = {True: 0, False: 0}, []
+    for l in linhas:
+        conta[l["ptbr"]] += 1
+        if conta[l["ptbr"]] <= ALVO:
+            saida.append(l)
+    return saida, sem_resposta
+
+
+def conferir(lista, lancado, cache_dir, termos):
     linhas, sem_resposta = [], 0
     for g in lista:
         if len(linhas) >= ALVO:
@@ -94,13 +110,14 @@ def montar(lista, lancado, cache_dir, termos):
             sem_resposta += 1
             continue
         # A Steam manda: idioma, tipo e situação de lançamento vêm dela.
-        if s["tipo"] != "game" or not s["idiomas"] or "Portuguese - Brazil" in s["idiomas"]:
+        if s["tipo"] != "game" or not s["idiomas"]:
             continue
         if bool(s["em_breve"]) == lancado or excluida(s["editora"] + s["dev"], termos):
             continue
         l = {"id": g["steamId"], "nome": s["nome"] or g["name"], "editora": s["editora"] or g.get("publishers") or [],
              "dev": s["dev"], "porte": g.get("publisherClass") or "", "generos": g.get("genres") or [],
-             "idiomas": s["idiomas"], "email": s["email"], "site": s["site"], "adulto": s["adulto"]}
+             "idiomas": s["idiomas"], "email": s["email"], "site": s["site"], "adulto": s["adulto"],
+             "ptbr": "Portuguese - Brazil" in s["idiomas"]}
         if lancado:
             ms = g.get("firstReleaseDate")
             l |= {"copias": g.get("copiesSold"), "preco": g.get("price"), "nota": g.get("reviewScore"),
