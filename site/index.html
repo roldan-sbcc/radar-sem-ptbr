@@ -71,7 +71,7 @@ footer{padding-block:24px 48px;color:var(--dim);font-size:14px}footer p{max-widt
   <label>Gênero<select id="genero"><option value="">Todos</option></select></label>
   <label id="lbr">Público brasileiro<select id="br"><option value="">Todos</option><option value="top">Brasil no top 3</option><option value="fora">Brasil fora do top 3</option></select></label>
   <label>Entrou na lista<select id="novos"><option value="">Qualquer data</option><option value="0">Na última atualização</option><option value="7">Nos últimos 7 dias</option><option value="30">Nos últimos 30 dias</option></select></label>
-  <label>Ordenar por<select id="ordem"><option value="num">Maior potencial</option><option value="desde">Entrou na lista há menos tempo</option><option value="nid">Mais idiomas</option><option value="nome">Nome</option></select></label>
+  <label>Ordenar por<select id="ordem"><option value="num">Maior potencial</option><option value="br">Maior % de brasileiros</option><option value="desde">Entrou na lista há menos tempo</option><option value="nid">Mais idiomas</option><option value="nome">Nome</option></select></label>
  </div>
  <div class="chk"><label class="dest"><input type="checkbox" id="ssem">Só jogos sem PT-BR</label></div>
  <div class="sum"><p id="conta" aria-live="polite"></p><button id="limpar" hidden>Limpar filtros</button></div>
@@ -114,7 +114,7 @@ function visiveis(){
  const r=universo(aba).filter(j=>(!q||norm([j.nome,...j.editora,...j.dev].join(' ')).includes(q))&&(!g||j.generos.includes(g))&&(!b||(b=='top'?j.br>0:j.br===0))
   &&($('novos').value==''||j.fresco&&($('novos').value=='0'?j.desde==em:Date.now()-new Date(j.desde)<864e5*$('novos').value)));
  const pot=(a,b)=>aba=='lancados'?b.copias-a.copias:a.posicao-b.posicao;
- return r.sort(o=='nome'?(a,b)=>a.nome.localeCompare(b.nome):o=='nid'?(a,b)=>b.idiomas.length-a.idiomas.length||pot(a,b):o=='desde'?(a,b)=>String(b.desde).localeCompare(String(a.desde))||pot(a,b):pot)}
+ return r.sort(o=='br'&&aba=='lancados'?(a,b)=>(b.br??-1)-(a.br??-1)||pot(a,b):o=='nome'?(a,b)=>a.nome.localeCompare(b.nome):o=='nid'?(a,b)=>b.idiomas.length-a.idiomas.length||pot(a,b):o=='desde'?(a,b)=>String(b.desde).localeCompare(String(a.desde))||pot(a,b):pot)}
 const filtrado=()=>$('busca').value||$('genero').value||(aba=='lancados'&&$('br').value)||$('novos').value;
 function linha(j,max){
  const l=aba=='lancados',site=/^https?:\/\//.test(j.site)?j.site:'',mail=/^[^\s@<>"]+@[^\s@<>"]+$/.test(j.email)?j.email:'',mlink=!mail&&/^https:\/\//.test(j.email)?j.email:'';
@@ -146,10 +146,12 @@ $('lexc').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const n=
 $('fexc').onsubmit=e=>{e.preventDefault();exclui($('nova').value);$('nova').value=''};
 
 try{excl=JSON.parse(localStorage.getItem('radar-excl'))||[]}catch{}
-const guarda=()=>{try{localStorage.setItem('radar-steam',JSON.stringify({aba,c:CAMPOS.map(i=>$(i).value),k:CHK.map(i=>$(i).checked)}))}catch{}};
-try{const s=JSON.parse(localStorage.getItem('radar-steam'));if(s){aba=s.aba=='nao'?'nao':'lancados';CAMPOS.forEach((i,n)=>{$(i).value=s.c[n]??''});$('genero').dataset.q=s.c[1];CHK.forEach((i,n)=>$(i).checked=!!s.k[n])}}catch{}
-for(const i of[...CAMPOS,...CHK])$(i).addEventListener('input',()=>{delete $('genero').dataset.q;pinta();guarda()});
-$('limpar').onclick=()=>{$('busca').value='';$('genero').value='';$('br').value='';$('novos').value='';pinta();guarda()};
+// Escolher "Brasil no top 3" já ordena do maior para o menor percentual; sair dele volta ao padrão.
+const ordemBR=()=>{if($('br').value=='top')$('ordem').value='br';else if($('ordem').value=='br')$('ordem').value='num'};
+const guarda=()=>{try{localStorage.setItem('radar-steam',JSON.stringify({v:2,aba,c:CAMPOS.map(i=>$(i).value),k:CHK.map(i=>$(i).checked)}))}catch{}};
+try{const s=JSON.parse(localStorage.getItem('radar-steam'));if(s){aba=s.aba=='nao'?'nao':'lancados';CAMPOS.forEach((i,n)=>{$(i).value=s.c[n]??''});$('genero').dataset.q=s.c[1];CHK.forEach((i,n)=>$(i).checked=!!s.k[n]);if(!s.v)ordemBR()}}catch{}
+for(const i of[...CAMPOS,...CHK])$(i).addEventListener('input',()=>{if(i=='br')ordemBR();delete $('genero').dataset.q;pinta();guarda()});
+$('limpar').onclick=()=>{$('busca').value='';$('genero').value='';$('br').value='';ordemBR();$('novos').value='';pinta();guarda()};
 $('t-lancados').onclick=()=>{aba='lancados';pinta();guarda()};$('t-nao').onclick=()=>{aba='nao';pinta();guarda()};
 
 $('exportar').onclick=async()=>{
