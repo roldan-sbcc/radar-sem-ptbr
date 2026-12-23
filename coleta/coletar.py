@@ -78,6 +78,7 @@ def steam(appid, cache_dir):
         "data": (x.get("release_date") or {}).get("date") or "",
         "email": (x.get("support_info") or {}).get("email") or "",
         "site": x.get("website") or "",
+        "capa": x.get("capsule_image") or x.get("header_image") or "",
         "adulto": bool({3, 4} & set((x.get("content_descriptors") or {}).get("ids") or [])),
     }
     arq.write_text(json.dumps(info))
@@ -116,7 +117,7 @@ def conferir(lista, lancado, cache_dir, termos):
             continue
         l = {"id": g["steamId"], "nome": s["nome"] or g["name"], "editora": s["editora"] or g.get("publishers") or [],
              "dev": s["dev"], "porte": g.get("publisherClass") or "", "generos": g.get("genres") or [],
-             "idiomas": s["idiomas"], "email": s["email"], "site": s["site"], "adulto": s["adulto"],
+             "idiomas": s["idiomas"], "email": s["email"], "site": s["site"], "capa": s["capa"], "adulto": s["adulto"],
              "ptbr": "Portuguese - Brazil" in s["idiomas"]}
         if lancado:
             ms = g.get("firstReleaseDate")

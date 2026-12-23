@@ -42,6 +42,7 @@ th{text-align:left;font-size:14px;font-weight:500;color:var(--dim);padding:10px 
 td{vertical-align:top;padding:13px 14px 13px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
 th:nth-child(1){width:23%}th:nth-child(2){width:16%}th:nth-child(3){width:13%}th:nth-child(4){width:12%}th:nth-child(5){width:11%}th:nth-child(6){width:11%}.semb tr>:nth-child(4){display:none!important}.pbr{font-size:18px;color:var(--link)}.fora{color:var(--dim);font-size:14px}
 td:last-child{font-size:14px}td small{display:block;font-size:13px;color:var(--dim)}
+.capa{display:block;width:184px;max-width:100%;height:auto;aspect-ratio:231/87;object-fit:cover;border-radius:6px;background:var(--soft);margin-bottom:8px}
 td a.nome{font-weight:900;color:var(--ink);text-decoration-color:var(--azul);text-underline-offset:3px}
 .novo,.lang{display:inline-block;color:#141f31;font-size:13px;font-weight:900;border-radius:4px;padding:0 7px}.novo{background:var(--ama);margin-left:6px}.lang{background:var(--verde)}.lang.sem{background:var(--rosa)}
 .bar{height:6px;border-radius:3px;background:var(--soft);margin:5px 0}.bar i{display:block;height:100%;border-radius:3px;background:var(--azul)}
@@ -116,7 +117,8 @@ function linha(j,max){
  const l=aba=='lancados',site=/^https?:\/\//.test(j.site)?j.site:'',mail=/^[^\s@<>"]+@[^\s@<>"]+$/.test(j.email)?j.email:'',mlink=!mail&&/^https:\/\//.test(j.email)?j.email:'';
  const dev=j.dev.filter(d=>!j.editora.includes(d)).join(', ');
  const num=l?`<div><b>${N.format(j.copias)}</b><div class="bar"><i style="width:${Math.max(2,j.copias/max*100)}%"></i></div><small>${j.nota?`Nota ${esc(j.nota)}% · `:''}${j.preco?'US$ '+N.format(j.preco):'Gratuito'}</small></div>`:`<div><b>${N.format(j.posicao)}º</b><small>no ranking geral</small></div>`;
- return`<tr><td><a class="nome" href="https://store.steampowered.com/app/${+j.id}/" target="_blank" rel="noopener">${esc(j.nome)}</a>${j.novo?'<span class="novo">Novo</span>':''}<small>${esc(j.generos.filter(g=>g!='Early Access').map(g=>GEN[g]??g).join(', '))}</small></td>
+ const capa=/^https:\/\/[\w.-]+\.steamstatic\.com\//.test(j.capa)?j.capa:'';
+ return`<tr><td>${capa?`<img class="capa" src="${esc(capa)}" alt="" width="231" height="87" loading="lazy" decoding="async">`:''}<a class="nome" href="https://store.steampowered.com/app/${+j.id}/" target="_blank" rel="noopener">${esc(j.nome)}</a>${j.novo?'<span class="novo">Novo</span>':''}<small>${esc(j.generos.filter(g=>g!='Early Access').map(g=>GEN[g]??g).join(', '))}</small></td>
  <td data-l="Empresa"><div>${esc(j.editora.join(', ')||'Não informada')}${dev?`<small>Dev: ${esc(dev)}</small>`:''}<button class="tira" data-e="${esc(j.editora[0]||j.dev[0]||'')}">Excluir empresa</button></div></td>
  <td data-l="${l?'Vendas':'Wishlist'}">${num.replace(/<\/div>$/,`<small><a href="https://gamalytic.com/game/${+j.id}" target="_blank" rel="noopener">Ver no Gamalytic</a></small></div>`)}</td>
  <td data-l="Brasil"><div>${j.br>0?`<b class="pbr">${N.format(j.br)}%</b><small>No top 3 de países</small>`:j.br===0?'<span class="fora">Fora do top 3</span>':'<small>Sem dado</small>'}</div></td>
@@ -137,6 +139,8 @@ let tt;function toast(t,desfaz){clearTimeout(tt);$('toast').hidden=false;$('toas
 function salvaExcl(nova){excl=nova;try{localStorage.setItem('radar-excl',JSON.stringify(nova))}catch{toast('Este aparelho não guarda a lista ao fechar.')}pintaExcl();pinta();return true}
 function pintaExcl(){$('lexc').innerHTML=[...excl].sort((a,b)=>a.localeCompare(b)).map(e=>`<button data-r="${esc(e)}" aria-label="Remover ${esc(e)} da lista">${esc(e)} ×</button>`).join('')}
 function exclui(n){n=n.trim();if(!norm(n).trim())return;if([...excl,...fixas].some(e=>norm(e)==norm(n)))return toast(`${n} já está na lista.`);if(salvaExcl([...excl,n]))toast(`${n} foi excluída.`,()=>salvaExcl(excl.filter(e=>e!=n)))}
+// Capa que não carrega (sem internet, removida da Steam) some sem deixar espaço.
+$('corpo').addEventListener('error',e=>{if(e.target.matches('.capa'))e.target.remove()},true);
 $('corpo').onclick=e=>{const b=e.target.closest('[data-e]');if(b)exclui(b.dataset.e)};
 $('lexc').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const n=b.dataset.r;if(salvaExcl(excl.filter(x=>x!=n)))toast(`${n} saiu da lista.`,()=>salvaExcl([...excl,n]))};
 $('fexc').onsubmit=e=>{e.preventDefault();exclui($('nova').value);$('nova').value=''};
