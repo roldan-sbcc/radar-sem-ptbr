@@ -82,9 +82,9 @@ footer{padding-block:24px 48px;color:var(--dim);font-size:14px}footer p{max-widt
 </main>
 <section class="exc" hidden><div class="in"><h2>Empresas excluídas</h2>
  <p>Jogos publicados ou desenvolvidos por estas empresas não aparecem. Basta parte do nome: “Sony” também tira “Sony Interactive Entertainment”. O que você excluir aqui vale só para este aparelho.</p>
- <form id="fexc"><label>Nome da empresa<input id="nova" autocomplete="off"></label><button>Excluir empresa</button></form>
+ <form id="fexc"><label>Nome da empresa<input id="nova" autocomplete="off"></label><button>Excluir</button></form>
  <div id="lexc"></div><details id="fixas"><summary></summary><p></p><p><a id="editar" target="_blank" rel="noopener" hidden>Editar a lista de todos os aparelhos</a></p></details></div></section>
-<footer class="in"><p>Cópias vendidas e posição no ranking de wishlist são estimativas do <a href="https://gamalytic.com">Gamalytic</a>. Use para priorizar, não para citar a um cliente. O percentual de jogadores do Brasil também é estimativa do Gamalytic e só existe para jogos lançados em que o país está entre os 3 com mais jogadores. “Fora do top 3” não quer dizer que não haja brasileiros jogando. Idiomas, situação de lançamento e contato vêm da página de cada jogo na Steam no dia da atualização.</p><p>“Novo” é o jogo que entrou na lista nos últimos 7 dias e nunca tinha aparecido antes. Cada aba começa com os 150 primeiros jogos, com ou sem PT-BR. Ao marcar “Só jogos sem PT-BR”, ela mostra os 150 primeiros sem o idioma.</p><p>A lista se atualiza sozinha todo dia. O botão “Atualizar lista” busca na hora as vendas e o ranking do Gamalytic e vale até você fechar o app. “A conferir na Steam” marca os jogos que a coleta diária ainda não conferiu: neles, o idioma vem do Gamalytic, e a capa e o contato ainda não aparecem. <a id="agora" target="_blank" rel="noopener" hidden>Fazer a coleta completa agora no GitHub</a></p></footer>
+<footer class="in"><p>Cópias vendidas e posição no ranking de wishlist são estimativas do <a href="https://gamalytic.com">Gamalytic</a>. Use para priorizar, não para citar a um cliente. O percentual de jogadores do Brasil também é estimativa do Gamalytic e só existe para jogos lançados em que o país está entre os 3 com mais jogadores. “Fora do top 3” não quer dizer que não haja brasileiros jogando. Idiomas, situação de lançamento e contato vêm da página de cada jogo na Steam no dia da atualização.</p><p>“Novo” é o jogo que entrou na lista nos últimos 7 dias e nunca tinha aparecido antes. Cada aba começa com os 150 primeiros jogos, com ou sem PT-BR. Ao marcar “Só jogos sem PT-BR”, ela mostra os 150 primeiros sem o idioma.</p><p>A lista se atualiza sozinha todo dia. O botão “Atualizar lista” busca na hora as vendas e o ranking do Gamalytic e vale até você fechar o app. “A conferir na Steam” marca os jogos que a coleta diária ainda não conferiu: neles, o idioma vem do Gamalytic, e o contato ainda não aparece. <a id="agora" target="_blank" rel="noopener" hidden>Fazer a coleta completa agora no GitHub</a></p></footer>
 <dialog id="popup" aria-labelledby="ptit"><h2 id="ptit"></h2><p id="ptxt"></p><div><button id="pnao">Cancelar</button><button id="psim" class="main"></button></div></dialog>
 <div id="toast" role="status" hidden><span></span><button id="desfazer">Desfazer</button></div>
 <script src="vendor/xlsx.full.min.js" defer></script>
@@ -122,7 +122,7 @@ function linha(j,max){
  const num=l?`<div><b>${N.format(j.copias)}</b><div class="bar"><i style="width:${Math.max(2,j.copias/max*100)}%"></i></div><small>${j.nota?`Nota ${esc(j.nota)}% · `:''}${j.preco?'US$ '+N.format(j.preco):'Gratuito'}</small></div>`:`<div><b>${N.format(j.posicao)}º</b><small>no ranking geral</small></div>`;
  const capa=/^https:\/\/[\w.-]+\.steamstatic\.com\//.test(j.capa)?j.capa:'';
  return`<tr><td>${capa?`<img class="capa" src="${esc(capa)}" alt="" width="231" height="87" loading="lazy" decoding="async">`:''}<a class="nome" href="https://store.steampowered.com/app/${+j.id}/" target="_blank" rel="noopener">${esc(j.nome)}</a>${j.novo?'<span class="novo">Novo</span>':''}<small>${esc(j.generos.filter(g=>g!='Early Access').map(g=>GEN[g]??g).join(', '))}</small></td>
- <td data-l="Estúdio"><div>${esc(j.editora.join(', ')||'Não informada')}${dev?`<small>Dev: ${esc(dev)}</small>`:''}<button class="tira" data-e="${esc(j.editora[0]||j.dev[0]||'')}">Excluir empresa</button></div></td>
+ <td data-l="Estúdio"><div>${esc(j.editora.join(', ')||'Não informada')}${dev?`<small>Dev: ${esc(dev)}</small>`:''}<button class="tira" data-e="${esc(j.editora[0]||j.dev[0]||'')}" title="Excluir os jogos deste estúdio">Excluir</button></div></td>
  <td data-l="${l?'Vendas':'Wishlist'}">${num.replace(/<\/div>$/,`<small><a href="https://gamalytic.com/game/${+j.id}" target="_blank" rel="noopener">Ver no Gamalytic</a></small></div>`)}</td>
  <td data-l="Brasil"><div>${j.br>0?`<b class="pbr">${N.format(j.br)}%</b><small>No top 3 de países</small>`:j.br===0?'<span class="fora">Fora do top 3</span>':'<small>Sem dado</small>'}</div></td>
  <td data-l="Lançamento"><div>${esc(dataBR(j.data))}${j.ea?'<small>Acesso antecipado</small>':''}</div></td>
@@ -183,7 +183,9 @@ async function busca(){
 // Consulta ao vivo: a API grátis do Gamalytic aceita chamadas direto do navegador. A Steam não aceita,
 // então jogo que a coleta diária ainda não conferiu entra com os dados do Gamalytic e o aviso "A conferir".
 const vivo={lancados:0,nao:0};let ocupado=false;
+let capas;
 async function puxa(k){
+ capas??=await fetch('capas.json').then(r=>r.ok?r.json():null).catch(()=>null);
  const l=k=='lancados',q=new URLSearchParams({limit:1000,page:vivo[k],release_status:l?'released':'unreleased',sort:l?'copiesSold':'wishlists',sort_mode:'desc',fields:'steamId,name,copiesSold,languages,publisherClass,publishers,developers,firstReleaseDate,releaseDate,price,reviewScore,genres,earlyAccess'});
  if(l)q.set('first_release_date_min',Date.now()-183*864e5);
  const x=await fetch('https://api.gamalytic.com/steam-games/list?'+q);if(!x.ok)throw Object.assign(Error(),{status:x.status});
@@ -192,7 +194,7 @@ async function puxa(k){
   if(j){if(l){j.copias=g.copiesSold;j.nota=g.reviewScore;j.preco=g.price}else j.posicao=pos;return}
   if(g.publisherClass=='AAA'||desc.has(g.steamId)||!g.languages?.length)return;
   const ms=l?g.firstReleaseDate:g.releaseDate;
-  D[k].push({id:g.steamId,nome:g.name,editora:g.publishers||[],dev:g.developers||[],porte:g.publisherClass||'',generos:g.genres||[],idiomas:g.languages,ptbr:g.languages.includes('Portuguese - Brazil'),email:'',site:'',capa:'',parcial:true,novo:false,fresco:false,desde:'',br:null,copias:g.copiesSold,preco:g.price,nota:g.reviewScore,ea:!!g.earlyAccess,posicao:pos,data:ms?new Date(ms).toISOString().slice(0,10):''})});
+  D[k].push({id:g.steamId,nome:g.name,editora:g.publishers||[],dev:g.developers||[],porte:g.publisherClass||'',generos:g.genres||[],idiomas:g.languages,ptbr:g.languages.includes('Portuguese - Brazil'),email:'',site:'',capa:'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/'+g.steamId+'/'+(capas?.[g.steamId]??'capsule_231x87.jpg'),parcial:true,novo:false,fresco:false,desde:'',br:null,copias:g.copiesSold,preco:g.price,nota:g.reviewScore,ea:!!g.earlyAccess,posicao:pos,data:ms?new Date(ms).toISOString().slice(0,10):''})});
  vivo[k]++;D[k].sort(l?(a,b)=>b.copias-a.copias:(a,b)=>a.posicao-b.posicao)}
 function pergunta(tit,txt,sim){const d=$('popup');$('ptit').textContent=tit;$('ptxt').textContent=txt;$('psim').textContent=sim;d.returnValue='';d.showModal();return new Promise(ok=>d.addEventListener('close',()=>ok(d.returnValue=='sim'),{once:true}))}
 $('psim').onclick=()=>$('popup').close('sim');$('pnao').onclick=()=>$('popup').close('');
